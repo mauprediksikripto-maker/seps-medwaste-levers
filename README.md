@@ -31,6 +31,10 @@ real_networks/    Twelve Indonesian districts on OpenStreetMap road networks (Se
 notebooks/        Google Colab notebooks (resumable, checkpoint to Google Drive)
   lever_multiwilayah_colab.ipynb   downloads OSM data and builds the district instances
   uji_konfon_colab.ipynb           master-schedule experiment of Section 6.1-6.2
+fleet_and_allocation/   Greedy freezer allocation and shift-limited fleets (Sections 6.4, 6.9; Table 10)
+  shiftlib.py       optimal route-first, cluster-second split into 8-hour trips; greedy allocation
+  run_shift.py      re-routes the district schedules with shift-limited vehicles
+  run_greedy_syn.py greedy allocation on the synthetic instances of Table 6
 docs/             proposition proof, calibration sources, cost-by-actor calculation
 figures/          Figures 1-7 of the manuscript (PDF)
 ```
@@ -45,6 +49,8 @@ figures/          Figures 1-7 of the manuscript (PDF)
 | Table 6, Fig. 6 (regulation-practice gap) | `run_gap.py` | `gap_results.jsonl` |
 | Table 7 (costs by actor) | `docs/cost_by_actor.md` | - |
 | Table 8, Table 9, Fig. 7 (real road networks) | `real_networks/exp_runner.py`, `analyze12.py` | `real_networks/data/*/results.jsonl` |
+| Section 6.4 and Table 6 (greedy allocation) | `fleet_and_allocation/run_greedy_syn.py` | `greedy_syn.jsonl` |
+| Section 6.9, Table 10 (shift-limited fleets) | `fleet_and_allocation/run_shift.py` | `shift_results.jsonl`, `table10.md` |
 
 ## Reproduce
 
@@ -66,6 +72,11 @@ python analyze.py
 cd ../real_networks
 python exp_runner.py kapuas 10     # one district, ten seeds; resumes if interrupted
 python analyze12.py
+
+# greedy allocation and shift-limited fleets
+cd ../fleet_and_allocation
+python run_greedy_syn.py
+python run_shift.py      # about 10 min on 2 cores
 ```
 
 Seeds are fixed (instances 700 + seed; training realisations seed + 10,000), so the scripts
