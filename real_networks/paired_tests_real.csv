@@ -1,0 +1,8 @@
+A,B,n,median_diff,iqr,A_wins,p
+freezers25_detour,report0.95,240,12.4,7.4 to 18.3,235,6.880092799958752e-41
+freezers25_detour,freezers25_random,240,13.9,10.5 to 18.3,240,4.0105476048324333e-41
+report0.95,report0.8,240,9.3,6.7 to 12.9,240,4.015256434384509e-41
+report0.8,truep,240,2.0,0.9 to 4.1,222,3.210427957639763e-38
+truep,dfc,240,-0.0,-0.2 to 1.0,112,0.0027236994550716657
+report0.95,freezers25_random,240,2.6,-1.1 to 5.3,157,9.752726413817923e-08
+freezers50_detour,freezers25_detour,240,11.2,9.3 to 13.3,240,3.434150869702094e-41

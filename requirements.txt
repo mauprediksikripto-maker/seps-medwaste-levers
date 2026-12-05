@@ -1,0 +1,6 @@
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+# only for rebuilding district instances (notebooks/lever_multiwilayah_colab.ipynb):
+# osmnx>=1.9
+# networkx>=3.0
